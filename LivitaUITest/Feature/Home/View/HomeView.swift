@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct HomeView: View {
+    @State private var selectedTab: Tab = .tools
+
     var body: some View {
         VStack {
             navBar
@@ -16,6 +18,8 @@ struct HomeView: View {
             
             Spacer()
         }
+        
+        FloatingTabBar(selectedTab: $selectedTab)
     }
     
     private var navBar: some View {
