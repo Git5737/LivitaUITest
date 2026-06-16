@@ -42,6 +42,18 @@ struct BeforeAfterSlider: View {
                             }
                     )
             }
+            .overlay(alignment: .top) {
+                LinearGradient(
+                    colors: [
+                        Color.black.opacity(0.3),
+                        Color.clear
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 55)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 20))
         }
         .clipShape(RoundedRectangle(cornerRadius: 24))
         .overlay(alignment: .top) {
@@ -84,7 +96,8 @@ struct BeforeAfterSlider: View {
             .foregroundColor(.black)
             .tracking(-0.45)
             .frame(width: 56, height: 26) 
-            .background(Color.white)
+            .background(Color(hex: "#FFFFFF").opacity(0.8))
+            .background(.regularMaterial)
             .clipShape(Capsule())
     }
 }
