@@ -38,6 +38,16 @@ struct HomeView: View {
                         .padding(.bottom, 100)
                         .padding(.top, 12)
                     }
+                    .overlay(alignment: .bottom) {
+                        LinearGradient(
+                            colors: [Color(hex: "#F3F2F1").opacity(0), Color(hex: "#F3F2F1")],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: 34)
+                        .allowsHitTesting(false)
+                    }
+                    .ignoresSafeArea(edges: .bottom)
                 }
                 
                 FloatingTabBar(selectedTab: $selectedTab)
@@ -72,8 +82,8 @@ struct HomeView: View {
                          )
                      )
                      .clipShape(Capsule())
-                     .frame(width: 106, height: 44)
              }
+             .frame(width: 106, height: 44)
              
              Spacer()
              
@@ -85,9 +95,9 @@ struct HomeView: View {
                      .resizable()
                      .scaledToFit()
                      .frame(width: 24, height: 24)
-                     .frame(width: 44, height: 44)
                      .foregroundColor(.gray)
              }
+             .frame(width: 44, height: 44)
          }
      }
 }
