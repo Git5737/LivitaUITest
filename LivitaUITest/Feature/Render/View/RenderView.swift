@@ -8,27 +8,51 @@
 import SwiftUI
 
 struct RenderView: View {
+    @State private var showAlert = false
+    @State private var alertMessage = ""
     
     var body: some View {
         ZStack(alignment: .bottom) {
             Color(hex: "#F3F2F1")
                 .ignoresSafeArea()
             
-            buttonContainer
+            VStack {
+                BeforeAfterSlider(beforeImage: "before", afterImage: "after")
+                    .frame(height: 436)
+                    .padding(.top, 48)
+                    .padding(.horizontal, 16)
+                
+                Spacer()
+                
+                buttonContainer
+            }
+        }
+        .alert(isPresented: $showAlert) {
+            Alert(
+                title: Text("Mock Action"),
+                message: Text(alertMessage),
+                dismissButton: .default(Text("OK"))
+            )
         }
     }
     
     private var buttonContainer: some View {
         VStack(spacing: 16){
             HStack{
-                ActionButton(title: "Resize", icon: .resize)
+                ActionButton(title: "Resize", icon: .resize) {
+                    alertMessage = "Resize screen will open soon"
+                    showAlert = true
+                }
                 
-                ActionButton(title: "Save", icon: .save)
+                ActionButton(title: "Save", icon: .save) {
+                    alertMessage = "Image successfully saved to gallery!"
+                    showAlert = true
+                }
             }
-           
             
             Button(action: {
-                print( "Regenerate button tapped")
+                alertMessage = "Regenerate action triggered!"
+                showAlert = true
             }) {
                 HStack{
                     Image(.arrow)

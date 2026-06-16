@@ -10,11 +10,10 @@ import SwiftUI
 struct ActionButton: View {
     let title: String
     let icon: ImageResource
+    let action: () -> Void
     
     var body: some View {
-        Button(action: {
-            print(title + " button tapped")
-        }) {
+        Button(action: action) {
             HStack{
                 Image(icon)
                     .foregroundStyle(.black)
@@ -41,5 +40,7 @@ struct ActionButton: View {
 }
 
 #Preview {
-    ActionButton(title: "Save", icon: .save)
+    ActionButton(title: "Save", icon: .save) {
+        print("button tapped")
+    }
 }
