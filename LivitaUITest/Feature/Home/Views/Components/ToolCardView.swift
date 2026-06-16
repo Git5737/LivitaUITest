@@ -38,16 +38,13 @@ struct ToolCardView: View {
                 
                 Spacer()
                 
-                Button(action: {
-                    print("\(tool.title) tapped")
-                }) {
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 16, weight: .regular))
-                        .foregroundColor(.white)
-                        .frame(width: 49, height: 32)
-                        .background(Color.black)
-                        .clipShape(Capsule())
-                }
+                Image(systemName: "arrow.right")
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundColor(.white)
+                    .frame(width: 49, height: 32)
+                    .background(Color.black)
+                    .clipShape(Capsule())
+                
             }
         }
         .padding(12)

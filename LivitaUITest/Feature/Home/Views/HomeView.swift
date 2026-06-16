@@ -10,36 +10,53 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @State private var selectedTab: Tab = .tools
+    
+    @State private var showAlert = false
+    @State private var alertMessage = ""
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Color(hex: "#F3F2F1")
-                .ignoresSafeArea()
-            
-            VStack {
-                navBar
-                    .padding(.leading, 10)
-                    .padding(.trailing, 6)
+        NavigationStack {
+            ZStack(alignment: .bottom) {
+                Color(hex: "#F3F2F1")
+                    .ignoresSafeArea()
                 
-                ScrollView {
-                    LazyVStack(spacing: 16) {
-                        ForEach(viewModel.tools) { tool in
-                            ToolCardView(tool: tool)
+                VStack {
+                    navBar
+                        .padding(.leading, 10)
+                        .padding(.trailing, 6)
+                    
+                    ScrollView {
+                        LazyVStack(spacing: 16) {
+                            ForEach(viewModel.tools) { tool in
+                                NavigationLink(destination: RenderView()) {
+                                    ToolCardView(tool: tool)
+                                }
+                                .buttonStyle(PlainButtonStyle())
+                            }
                         }
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 100)
+                        .padding(.top, 12)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 12)
                 }
+                
+                FloatingTabBar(selectedTab: $selectedTab)
             }
-            
-            FloatingTabBar(selectedTab: $selectedTab)
+            .alert(isPresented: $showAlert) {
+                Alert(
+                    title: Text("Mock Action"),
+                    message: Text(alertMessage),
+                    dismissButton: .default(Text("OK"))
+                )
+            }
         }
     }
     
     private var navBar: some View {
          HStack {
              Button(action: {
-                 print("GET PRO tapped")
+                 alertMessage = "GET PRO subscription screen will open soon!"
+                 showAlert = true
              }) {
                  Text("GET PRO")
                      .font(.system(size: 14, weight: .bold))
@@ -61,7 +78,8 @@ struct HomeView: View {
              Spacer()
              
              Button(action: {
-                 print("Profile tapped")
+                 alertMessage = "User Profile settings tapped!"
+                 showAlert = true
              }) {
                  Image(systemName: "person.crop.circle")
                      .resizable()

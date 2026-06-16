@@ -19,13 +19,14 @@ struct RenderView: View {
             VStack {
                 BeforeAfterSlider(beforeImage: "before", afterImage: "after")
                     .frame(height: 436)
-                    .padding(.top, 48)
-                    .padding(.horizontal, 16)
+                    .padding(.top, 4)
                 
                 Spacer()
                 
                 buttonContainer
+                   
             }
+            .padding(.horizontal, 16)
         }
         .alert(isPresented: $showAlert) {
             Alert(
@@ -69,7 +70,6 @@ struct RenderView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 40))
             }
         }
-        .padding(.horizontal, 16)
     }
 }
 
